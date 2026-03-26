@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Try saja</title>
+<style>
+body {
+  font-family: Poppins, sans-serif;
+  background: linear-gradient(to bottom, #ffe6f0, #fff0f5);
+  height: 100vh;
+  margin: 0;
+  overflow: hidden;
+  position: relative;
+}
+
+/* TEKA TEKI */
+#message {
+  position: absolute;
+  top: 20px;
+  width: 100%;
+  text-align: center;
+  font-size: 22px;
+  font-weight: bold;
+  color: #ff1493;
+  text-shadow: 2px 2px 5px rgba(255,192,203,0.7);
+  z-index: 999;
+}
+
+#assembleArea {
+  position: absolute;
+  bottom: 80px;
+  left: 50%;
+  transform: translateX(-50%);
+  min-height: 60px;
+  border: 2px dashed #ff69b4;
+  border-radius: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  padding: 10px 15px;
+  justify-content: center;
+  background-color: rgba(255, 192, 203, 0.2);
+  font-size: 16px;
+  z-index: 1;
+}
+
+.block {
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: bold;
+  font-size: 16px;
+  color: white;
+  background: linear-gradient(135deg, #ff69b4, #ff1493);
+  border-radius: 8px;
+  border: 2px solid #ffb6c1;
+  cursor: pointer;
+  user-select: none;
+  box-shadow: 2px 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.2s, background 0.3s;
+}
+.block:hover {
+  transform: scale(1.2);
+  background: linear-gradient(135deg, #ff1493, #ff69b4);
+}
+
+#nextBtn, #restartBtn {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 10px 20px;
+  font-size: 16px;
+  border-radius: 8px;
+  border: none;
+  color: white;
+  cursor: pointer;
+  z-index: 500;
+}
+#nextBtn { background-color: #4caf50; display: none; }
+#restartBtn { background-color: #f44336; }
+
+#finalAnswer {
+  display: none;
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 36px;
+  font-weight: bold;
+  color: #ff1493;
+  text-shadow: 2px 2px 15px rgba(255,182,193,0.7);
+  z-index: 1000;
+  text-align: center;
+}
+
+#fireworks {
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index: 900;
+}
+
+/* ROMANTIC SCREEN */
+#romanticScreen {
+  display: none;
+  position: absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:100%;
+  background: #fce4ec;
+  z-index: 1000;
+  text-align: center;
+  overflow: hidden;
+}
+
+/* Kertas ronyok */
+#paper {
+  position: relative;
+  width: 60%;
+  max-width: 600px;
+  height: 70%;
+  margin: 50px auto;
+  background: #fff8f0;
+  border: 5px solid #ffb6c1;
+  border-radius: 15px;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.3);
+  overflow-y: auto; /* scroll vertical */
+  padding: 30px;
+  font-family: 'Courier New', monospace;
+  font-size: 18px;
+  line-height: 1.6;
+  color: #4b0082;
+  z-index: 1;
+}
+
+/* Simulate ronyok effect */
+#paper:before, #paper:after {
+  content:'';
+  position:absolute;
+  width:100%;
+  height:100%;
+  top:0;
+  left:0;
+  background: repeating-linear-gradient(
+    45deg,
+    rgba(0,0,0,0.02),
+    rgba(0,0,0,0.02) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+  pointer-events:none;
+}
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 28px;
+  text-decoration: none;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  z-index: 999;
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+  background: #ff758c;
+}
+
+/* Gambar di luar kertas */
+#paperImages img {
+  position: absolute;
+  border-radius: 10px;
+  box-shadow: 2px 4px 6px rgba(0,0,0,0.3);
+  transition: transform 0.5s, opacity 0.5s;
+  z-index: 2;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+ <a href="main.html" class="back-btn">⬅</a>
+<div id="message">Come onlah Nesta, takkan tu pun nda tau 😏</div>
+<div id="assembleArea"></div>
+<button id="nextBtn" onclick="goRomanticScreen()">Next</button>
+<button id="restartBtn" onclick="restartGame()">Restart</button>
+<div id="finalAnswer">I Love You Nesta</div>
+<canvas id="fireworks"></canvas>
+
+<div id="romanticScreen">
+  <div id="paper">
+    <div id="paperText"></div>
+    <button id="nextImagesBtn" onclick="showImages()" style="margin-top:20px; display:none; padding:10px 20px; font-size:16px; border:none; border-radius:8px; background:#ff69b4; color:white; cursor:pointer;">Next</button>
+  </div>
+  <div id="paperImages"></div>
+</div>
+
+<script>
+// TEKA TEKI (jangan ubah)
+const sentence = "I love you Nesta";
+const miniBlocks = sentence.match(/.{1,2}/g);
+let blocks = [];
+const assembleArea = document.getElementById("assembleArea");
+const messageDiv = document.getElementById("message");
+const nextBtn = document.getElementById("nextBtn");
+const finalAnswer = document.getElementById("finalAnswer");
+const restartBtn = document.getElementById("restartBtn");
+
+function createBlocks() {
+  blocks.forEach(b=>b.el.remove());
+  blocks=[];
+  const usedPositions = [];
+  miniBlocks.forEach((text,i)=>{
+    const span=document.createElement("div");
+    span.className="block";
+    span.textContent=text;
+    let x,y,overlap;
+    const minY=80, maxY=window.innerHeight-200;
+    do{
+      x=Math.random()*(window.innerWidth-60);
+      y=minY + Math.random()*(maxY-minY);
+      overlap = usedPositions.some(pos=>Math.abs(pos.x-x)<50 && Math.abs(pos.y-y)<50);
+    }while(overlap);
+    usedPositions.push({x,y});
+    span.style.left=x+"px";
+    span.style.top=y+"px";
+    document.body.appendChild(span);
+    span.addEventListener("click", ()=>{
+      assembleArea.appendChild(span);
+      span.style.position="relative";
+      span.style.left="";
+      span.style.top="";
+      checkAssemble();
+    });
+    blocks.push({text,el:span});
+  });
+}
+
+function checkAssemble(){
+  const current=Array.from(assembleArea.children).map(b=>b.textContent).join("");
+  if(current===sentence){
+    messageDiv.style.display="none";
+    assembleArea.style.display="none";
+    restartBtn.style.display="none";
+    document.body.style.background="#000";
+    finalAnswer.style.display="block";
+    startFireworks();
+    nextBtn.style.display="block";
+  } else if(assembleArea.children.length===miniBlocks.length && current!==sentence){
+    messageDiv.textContent="❌ Salah! Restarting...";
+    setTimeout(restartGame,1500);
+  }
+}
+
+function restartGame(){
+  assembleArea.innerHTML="";
+  assembleArea.style.display="flex";
+  finalAnswer.style.display="none";
+  document.body.style.background = "linear-gradient(to bottom, #ffe6f0, #fff0f5)";
+  messageDiv.style.display="block";
+  messageDiv.textContent="Come onlah Nesta, takkan tu pun nda tau 😏";
+  nextBtn.style.display="none";
+  restartBtn.style.display="block";
+  document.getElementById("romanticScreen").style.display="none";
+  createBlocks();
+}
+
+function goRomanticScreen(){
+  const romanticScreen = document.getElementById("romanticScreen");
+  romanticScreen.style.display="block";
+  finalAnswer.style.display="none";
+  document.getElementById("fireworks").style.display="none";
+
+  const text = `is it because I am too much for you, or is it because the way I am just doesn’t fit with what you want? Is it because I always want to be close to you, because I always want you with me, and maybe that overwhelms you? I try to show that I care, I try to put effort into making things right, and I try to understand your side, but it feels like no matter what I do, I can’t get it right. I keep asking myself if I should have done things differently, said things differently, or even held back more. I just want to know the truth so I can understand where we stand and why things between us feel so different now. I want honesty because I need to know whether what I feel is something we can still share together, or if it’s time for me to accept that things have changed. I don’t want to be left guessing or feeling confused, and I don’t want our connection to fade because of unspoken feelings or misunderstandings. I hope we can talk openly and share how we really feel, so I can finally understand and continue cherishing what we have.`;
+  const paperText = document.getElementById("paperText");
+  paperText.textContent = text;
+
+  // Kertas lutsinar tapi tiada gambar lagi
+  const paper = document.getElementById("paper");
+  paper.style.background = "rgba(255,248,240,0.9)";
+
+  // Paparkan button kedua untuk gambar
+  const nextImagesBtn = document.getElementById("nextImagesBtn");
+  nextImagesBtn.style.display = "inline-block";
+}
+
+function showImages(){
+  const images = ["us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg","us2.jpeg","us3.jpeg","us4.jpeg","us5.jpeg","nesta.jpeg"];
+  const paperImages = document.getElementById("paperImages");
+  paperImages.innerHTML=""; // reset
+
+  images.forEach(src=>{
+    const img = document.createElement("img");
+    img.src = src;
+    img.style.position="absolute";
+    img.style.width=(100 + Math.random()*200) + "px";
+    img.style.height="auto";
+    img.style.opacity=0.8;
+    img.style.pointerEvents="none";
+    img.style.border="none";
+    img.style.borderRadius="10px";
+    img.style.boxShadow="0 10px 20px rgba(0,0,0,0.3)";
+    img.style.transition="transform 1s, opacity 1s";
+
+    paperImages.appendChild(img);
+
+    img.onload = ()=>{
+      const x = Math.random()*(window.innerWidth - img.width);
+      const y = Math.random()*(window.innerHeight - img.height);
+      img.style.left = x + "px";
+      img.style.top = y + "px";
+      img.style.transform = `rotate(${Math.random()*60-30}deg) scale(${0.8 + Math.random()*0.4})`;
+      img.style.opacity = 1;
+    }
+  });
+
+  // Kertas jadi lebih lutsinar supaya gambar overlapping nampak cantik
+  const paper = document.getElementById("paper");
+  paper.style.background = "rgba(255,248,240,0.5)";
+
+  // Sembunyikan button selepas tekan
+  document.getElementById("nextImagesBtn").style.display = "none";
+}
+
+function startFireworks(){
+  const canvas=document.getElementById('fireworks');
+  const ctx=canvas.getContext('2d');
+  canvas.width=window.innerWidth;
+  canvas.height=window.innerHeight;
+  const particles=[];
+  const centerX=window.innerWidth/2;
+  const centerY=window.innerHeight/2;
+  for(let i=0;i<100;i++){
+    const angle=Math.random()*2*Math.PI;
+    const speed=Math.random()*5+1;
+    particles.push({x:centerX, y:centerY, vx:Math.cos(angle)*speed, vy:Math.sin(angle)*speed, alpha:1, size:Math.random()*8+4, char:'♥', color:`hsl(${Math.random()*360},100%,50%)`});
+  }
+  function draw(){
+    ctx.clearRect(0,0,canvas.width,canvas.height);
+    particles.forEach(p=>{
+      ctx.fillStyle=p.color;
+      ctx.globalAlpha=p.alpha;
+      ctx.font=`${p.size}px Arial`;
+      ctx.fillText(p.char,p.x,p.y);
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.alpha-=0.02;
+      if(p.alpha<=0){
+        p.x=centerX; p.y=centerY;
+        const angle=Math.random()*2*Math.PI;
+        const speed=Math.random()*5+1;
+        p.vx=Math.cos(angle)*speed;
+        p.vy=Math.sin(angle)*speed;
+        p.alpha=1;
+      }
+    });
+    ctx.globalAlpha=1;
+    requestAnimationFrame(draw);
+  }
+  draw();
+}
+
+createBlocks();
+</script>
+</body>
+</html>

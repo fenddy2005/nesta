@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>anjay kan</title>
+<style>
+html, body {
+  margin:0; padding:0; height:100%; width:100%;
+  font-family:'Poppins', sans-serif;
+  overflow:hidden;
+  cursor:pointer;
+  background: radial-gradient(ellipse at bottom, #1b2735 0%, #090a0f 100%);
+  position: relative;
+}
+
+/* Particle background */
+.particle {
+  position:absolute; width:4px; height:4px;
+  background:white; border-radius:50%;
+  opacity:0.8; animation: floatParticle linear infinite;
+}
+@keyframes floatParticle {
+  0% {transform: translateY(0) translateX(0);}
+  100% {transform: translateY(-100vh) translateX(30px);}
+}
+
+/* Main container */
+.switch-container {
+  display:flex; flex-direction: column; align-items:center;
+  z-index:10; position:absolute; top:50%; left:50%;
+  transform: translate(-50%, -50%);
+}
+
+/* Love text */
+.love-text {
+  font-size:32px; color:#ff4d6d; font-weight:700; letter-spacing:2px;
+  margin-bottom:10px; text-align:center;
+}
+
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 28px;
+  text-decoration: none;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  z-index: 999;
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+  background: #ff758c;
+}
+
+/* Switch */
+.switch {
+  width:120px; height:120px;
+  background: linear-gradient(45deg,#ff758c,#ff7eb3);
+  border-radius:50%;
+  display:flex; justify-content:center; align-items:center;
+  color:white; font-weight:700; font-size:18px;
+  cursor:pointer; box-shadow:0 8px 25px rgba(0,0,0,0.25);
+  user-select:none;
+  z-index:5;
+}
+.switch:active { transform: scale(0.95); }
+
+.press-text { margin-top:10px; font-size:16px; color:#fff; font-weight:600; }
+
+/* Bubble */
+.bubble {
+  position:absolute; padding:8px 14px; border-radius:20px;
+  background: rgba(255,255,255,0.9); color:#ff4d6d;
+  font-weight:600; font-size:14px; white-space:nowrap;
+  pointer-events:none; box-shadow:0 5px 15px rgba(0,0,0,0.2);
+  animation: floatUp 3s forwards;
+  z-index:1;
+}
+.bubble img {
+  display:block;
+  width:60px;
+  height:60px;
+  border-radius:15px;
+}
+@keyframes floatUp {
+  0% { transform: translate(0,0) scale(1); opacity:1; }
+  100% { transform: translate(var(--x), var(--y)) scale(1.2); opacity:0; }
+}
+
+@media(max-width:500px){
+  .love-text { font-size:24px; }
+  .switch { width:100px; height:100px; font-size:16px; }
+  .press-text { font-size:14px; }
+}
+</style>
+</head>
+<body>
+<a href="main.html" class="back-btn">⬅</a>
+<!-- Particle background -->
+<script>
+for(let i=0;i<100;i++){
+  const p = document.createElement('div');
+  p.className='particle';
+  p.style.left = Math.random()*100+'vw';
+  p.style.top = Math.random()*100+'vh';
+  p.style.width = (2+Math.random()*3)+'px';
+  p.style.height = p.style.width;
+  p.style.animationDuration = (5+Math.random()*5)+'s';
+  document.body.appendChild(p);
+}
+</script>
+
+<div class="switch-container">
+  <div class="love-text" id="loveText"></div>
+  <div class="switch" id="switchBtn">Press</div>
+  <div class="press-text">Press Quickly</div>
+</div>
+
+<script>
+const switchBtn = document.getElementById('switchBtn');
+const loveText = document.getElementById('loveText');
+const fullText = "I LOVE YOU ❤️";
+let currentIndex = 0;
+
+// Bubble teks
+const bubbleTexts = [
+  "Anjay bah kau", "Miss you!", "Banyau",
+  "Call saya", "LOVE YOU", "Anjay",
+  "HAHAHAHAHAHA", "Sudah sudahlahtu", "Hug me!"
+];
+
+// Bubble gambar (hanya 1)
+const bubbleImages = ["nesta.jpeg"];
+let imageUsed = false;
+
+switchBtn.addEventListener('click', () => {
+  if(currentIndex < fullText.length){
+    loveText.innerText += fullText[currentIndex];
+    currentIndex++;
+  } else {
+    const bubble = document.createElement('div');
+    bubble.className='bubble';
+
+    // Hanya 1 gambar bubble, selepas itu semua teks
+    if(!imageUsed){
+      const img = document.createElement('img');
+      img.src = bubbleImages[0];
+      bubble.appendChild(img);
+      imageUsed = true;
+    } else {
+      bubble.innerText = bubbleTexts[Math.floor(Math.random()*bubbleTexts.length)];
+    }
+
+    const rect = switchBtn.getBoundingClientRect();
+    // Lokasi bubble random sekitar switch
+    const randX = rect.left + rect.width/2 + (Math.random()*400 - 200);
+    const randY = rect.top + rect.height/2 + (Math.random()*400 - 200);
+    bubble.style.left = randX+'px';
+    bubble.style.top = randY+'px';
+
+    // Bubble float random
+    let moveX = (Math.random()*200 - 100)+'px';
+    let moveY = (Math.random()*-200 - 50)+'px';
+    bubble.style.setProperty('--x',moveX);
+    bubble.style.setProperty('--y',moveY);
+    document.body.appendChild(bubble);
+    setTimeout(()=>bubble.remove(),3000);
+  }
+});
+
+// Reset text jika lama tidak ditekan
+let resetTimer=null;
+switchBtn.addEventListener('mousedown',()=>clearTimeout(resetTimer));
+switchBtn.addEventListener('mouseup',()=>{
+  resetTimer=setTimeout(()=>{
+    loveText.innerText='';
+    currentIndex=0;
+    imageUsed = false; // Reset gambar supaya muncul sekali lagi
+  },3000);
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>peninggg</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ff9a9e, #fecfef);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+.container {
+    background: rgba(255,255,255,0.95);
+    padding: 40px;
+    border-radius: 25px;
+    text-align: center;
+    width: 90%;
+    max-width: 700px;
+    box-shadow: 0 0 30px rgba(0,0,0,0.2);
+    position: relative;
+}
+h1 {
+    color: #ff6a95;
+    font-size: 2em;
+    margin-bottom: 30px;
+}
+.back-btn {
+  position: absolute;
+  top: 20px;
+  left: 20px;
+  width: 60px;
+  height: 60px;
+  background: #ff4d6d;
+  color: white;
+  font-size: 28px;
+  text-decoration: none;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+  transition: 0.3s;
+  z-index: 999;
+}
+
+.back-btn:hover {
+  transform: scale(1.1);
+  background: #ff758c;
+}
+
+.btn {
+    display: inline-block;
+    margin: 10px;
+    padding: 12px 25px;
+    font-size: 1em;
+    font-weight: bold;
+    border: none;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    color: white;
+    background: linear-gradient(45deg, #ff6a00, #ee0979);
+}
+.btn:hover {
+    transform: scale(1.1) rotate(2deg);
+    filter: brightness(1.2);
+}
+.paper {
+    display: none;
+    background: #fff0f5;
+    padding: 25px;
+    margin-top: 20px;
+    border-radius: 20px;
+    box-shadow: 0 0 20px rgba(0,0,0,0.1);
+    text-align: center;
+    font-size: 1.2em;
+    color: #b2005a;
+    position: relative;
+    overflow: hidden;
+}
+.paper::before {
+    content: '';
+    position: absolute;
+    font-size: 2em;
+    top: 10px;
+    right: 10px;
+}
+@keyframes shake {
+    0% { transform: translate(0,0); }
+    25% { transform: translate(5px,-5px); }
+    50% { transform: translate(-5px,5px); }
+    75% { transform: translate(5px,5px); }
+    100% { transform: translate(0,0); }
+}
+.shake {
+    animation: shake 0.5s;
+    animation-iteration-count: 2;
+}
+/* Hati jatuh lembut */
+.heart {
+    position: absolute;
+    font-size: 1.5em;
+    animation: floatHeart 3s ease-in infinite;
+    opacity: 0.7;
+}
+@keyframes floatHeart {
+    0% { transform: translateY(0) scale(1);}
+    50% { transform: translateY(-20px) scale(1.1);}
+    100% { transform: translateY(0) scale(1);}
+}
+</style>
+</head>
+<body>
+     <a href="main.html" class="back-btn">⬅</a>
+<div class="container">
+    <h1>Pilih satu saja am Nesta:</h1>
+    <button class="btn" data-id="1"> 1</button>
+    <button class="btn" data-id="2"> 2</button>
+    <button class="btn" data-id="3"> 3</button>
+    <button class="btn" data-id="4"> 4</button>
+    <button class="btn" data-id="5"> 5</button>
+    <button class="btn" data-id="6"> 6</button>
+    <button class="btn" data-id="7"> 7</button>
+    <button class="btn" data-id="8"> 8</button>
+    <button class="btn" data-id="9"> 9</button>
+    <button class="btn" data-id="10"> 10</button>
+
+    <div class="paper" id="paper"></div>
+</div>
+
+<script>
+const buttons = document.querySelectorAll('.btn');
+const paper = document.getElementById('paper');
+
+// Hint romantik untuk confuse tetapi tetap bawa ke No 5
+const suggestions = {
+    1: "Tiada kua apa-apa sini ai. try number 7",
+    2: "Eitssss. number 1+0 kali kan",
+    3: "Haii!! kosong lagi mungkin 5-3=",
+    4: "Apa?? p check number 8",
+    5: "I know I messed up, but I can’t stop thinking about all the little things I miss about you. your smile, the way you laugh, the way you make even ordinary moments feel special. I just want one more chance to make things right, to hold you close, and to show you how much you truly mean to me Nesta.",
+    6: "Tekkkk p check number 5 cinta",
+    7: "Aikkk?? kosong. number 3 kali",
+    8: "Anjayyy. check 6 lah",
+    9: "Sikit lagi tapi sini kosong. 4 lah kali",
+    10: "Aikkk expect apatu. try 9 lah"
+};
+
+buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+        const id = btn.getAttribute('data-id');
+        paper.style.display = 'block';
+        paper.innerHTML = suggestions[id];
+
+        // Shake effect romantik
+        paper.classList.add('shake');
+        setTimeout(() => paper.classList.remove('shake'), 500);
+
+        // Tambah hati jatuh random
+        for(let i=0;i<3;i++){
+            let heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random()*80+'%';
+            heart.style.top = Math.random()*50+'%';
+            paper.appendChild(heart);
+            setTimeout(()=> heart.remove(), 3000);
+        }
+    });
+});
+</script>
+</body>
+</html>

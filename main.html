@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>HELLO!! Welcome Nesta</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <style>
+
+    body{
+      margin:0; font-family:'Poppins',sans-serif;
+      background: linear-gradient(135deg,#ffe5ec,#ffb8d2);
+      color:#333;
+    }
+    nav{
+      display:flex; justify-content:space-between; padding:20px 50px;
+      background:rgba(255,255,255,0.9); box-shadow:0 5px 15px rgba(0,0,0,0.1);
+      position:sticky; top:0; z-index:100;
+    }
+    nav h1{color:#6fc432;}
+    nav a{ text-decoration:none; margin-left:20px; color:#ff4d6d; font-weight:600; transition:0.3s;}
+    nav a:hover{color:#ff7eb3;}
+    .hero{display:flex; flex-direction:column; align-items:center; justify-content:center; text-align:center; height:80vh; padding:0 20px;}
+    .hero h2{font-size:2.5rem; margin-bottom:20px; color:#ff4d6d;}
+    .hero p{font-size:1.2rem; max-width:500px; line-height:1.5;}
+    .cards-container{display:flex; flex-wrap:wrap; justify-content:center; padding:40px 10px;}
+    .card{
+      background:#fff3f8; padding:20px; margin:15px;
+      border-radius:20px; box-shadow:0 10px 20px rgba(0,0,0,0.1);
+      max-width:300px; transition:0.3s; cursor:pointer;
+    }
+    .card:hover{
+      transform:translateY(-5px) scale(1.03); 
+      box-shadow:0 15px 25px rgba(0,0,0,0.15);
+    }
+    footer{text-align:center; padding:20px; background:rgba(255,255,255,0.9); box-shadow:0 -5px 15px rgba(0,0,0,0.1);}
+  </style>
+</head>
+
+<body>
+  
+<nav>
+  <h1>Paling anjay sudahni</h1>
+  <div>
+    <a href="#hero">Home</a>
+  </div>
+</nav>
+
+<section class="hero" id="hero">
+  <h2>Hai Nesta! Thanks sebab melayan HAHAHAHA</h2>
+  <p>Hey! most of it was in English cause I feel more comfortable to talk about my feeling in English. 
+    please layan lah arh I spend more than 13hour nonstop to build this page from zero Nesta. 
+    Don't forget to call me later, I miss it already.
+  </p>
+</section>
+
+<section class="cards-container" id="cards">
+  <div class="card"><h3>SSSHHSSSSS</h3><p>DIAM!! baca jah</p></div>
+  <div class="card"><h3>APAINI</h3><p>Ndaihaa, tekan jah</p></div>
+  <div class="card"><h3>Kenapaaa?</h3><p>Adalah pokoknya</p></div>
+  <div class="card"><h3>anjay.</h3><p>can't ya gimme a chance?</p></div>
+</section>
+
+<footer>
+  <p>Created with big ❤️ for Nesta.</p>
+</footer>
+
+<!-- SCRIPT -->
+<script>
+  const cards = document.querySelectorAll('.card');
+
+  // Array nama file yang nak dibuka ikut index card
+  const targetFiles = [
+    "first.html",
+    "second.html",
+    "third.html",
+    "fourth.html"
+  ];
+
+  cards.forEach((card, index) => {
+    card.addEventListener("click", () => {
+      // buka file HTML baru
+      window.location.href = targetFiles[index];
+    });
+  });
+</script>
+
+</body>
+</html>

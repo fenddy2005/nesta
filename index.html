@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>sorry</title>
+  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<!-- SCREEN 1 -->
+<div class="container active" id="screen1">
+  <img src="stiker.jpg" class="sticker" alt="Heart Sticker">
+  <h2>Hello sweetie, is it you Nesta?</h2>
+  <button class="btn yes" id="nextBtn">Next</button>
+</div>
+
+<!-- SCREEN 2 -->
+<div class="container" id="screen2">
+  <h2>Kita dua masih sama"?</h2>
+  <div class="btn-row" id="btnRow">
+    <button class="btn yes" id="mainYes">YES</button>
+    <button class="btn no" id="noBtn">NO</button>
+  </div>
+</div>
+
+<!-- SCREEN 3 - Password -->
+<div class="container" id="screen3">
+  <h2>Pepandai lah fikir Password arhh</h2>
+  <input type="password" id="passwordInput" placeholder="Masukkan password">
+  <button class="btn" id="togglePassword">Show</button>
+  <button class="btn" id="passwordBtn">Submit</button>
+  <div id="passwordMsg"></div>
+</div>
+
+<!-- SCREEN 4 - Setelah betul -->
+<div class="container" id="screen4">
+  <h2>Sedia sudah ???.</h2>
+  <div id="finalMsg">Tekan NEXT arh Nesta</div>
+  <button class="btn yes" id="finalNext">Next</button>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
